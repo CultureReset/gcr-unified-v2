@@ -4,7 +4,7 @@ import fs from 'fs'
 const { Client } = pg
 
 const client = new Client({
-  connectionString: 'postgresql://postgres:Dont4getthiscybercheck%24@db.mkepugvdlktfsossumox.supabase.co:5432/postgres'
+  connectionString: (process.env.DATABASE_URL || (() => { throw new Error('Set DATABASE_URL (Supabase > Settings > Database > connection string) before running this script'); })())
 })
 
 async function convertToJson() {
